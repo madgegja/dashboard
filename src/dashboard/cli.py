@@ -133,6 +133,22 @@ def show(
 
 
 @app.command()
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host", "-h", help="Bind host. Keep 127.0.0.1 so only Cloudflare Tunnel reaches this."),
+    port: int = typer.Option(8002, "--port", "-p"),
+) -> None:
+    """Launch the FastAPI web dashboard (requires the [web] extras)."""
+    try:
+        import uvicorn
+    except ImportError:
+        console.print("[red]web extras missing. Install with: uv pip install -e '.[web]'[/red]")
+        raise typer.Exit(code=1)
+    from .web import app as fastapi_app
+
+    uvicorn.run(fastapi_app, host=host, port=port, log_level="info")
+
+
+@app.command()
 def version() -> None:
     from . import __version__
     console.print(f"dashboard {__version__}")

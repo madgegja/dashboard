@@ -1,0 +1,33 @@
+[project]
+name = "dashboard"
+version = "0.1.0"
+description = "Personal terminal dashboard for local LLM, MCP, systemd, sessions, and digests."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "jooyu" }]
+dependencies = [
+    "httpx>=0.27",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+dashboard = "dashboard.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dashboard"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
